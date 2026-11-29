@@ -1,0 +1,40 @@
+{% macro status_badge(status) %}
+  {% if status == 'Pass' %}<span class="badge text-bg-success">PASS</span>
+  {% elif status == 'Fail' %}<span class="badge text-bg-danger">FAIL</span>
+  {% else %}<span class="badge text-bg-secondary">NO MARKS</span>{% endif %}
+{% endmacro %}
+
+{% macro result_table(result) %}
+  {% if result.subjects %}
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle mb-0">
+      <thead>
+        <tr><th>Code</th><th>Subject</th><th class="text-end">Max Marks</th>
+            <th class="text-end">Marks Obtained</th><th class="text-end">%</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        {% for s in result.subjects %}
+        <tr>
+          <td>{{ s.code }}</td><td>{{ s.name }}</td>
+          <td class="text-end">{{ s.max }}</td>
+          <td class="text-end">{{ s.obtained }}</td>
+          <td class="text-end">{{ s.percent }}</td>
+          <td>{% if s.passed %}<span class="text-success fw-semibold">Pass</span>{% else %}<span class="text-danger fw-semibold">Fail</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr class="table-light fw-bold">
+          <td colspan="2" class="text-end">Total</td>
+          <td class="text-end">{{ result.max_total }}</td>
+          <td class="text-end">{{ result.total }}</td>
+          <td class="text-end">{{ result.percentage }}</td>
+          <td>{{ status_badge(result.status) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted mb-0">No marks have been entered for this student yet.</p>
+  {% endif %}
+{% endmacro %}

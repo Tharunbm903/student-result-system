@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Subjects{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="page-title mb-0">Subjects</h3>
+  <a class="btn btn-primary" href="{{ url_for('add_subject') }}">+ Add Subject</a>
+</div>
+<div class="card"><div class="card-body">
+  {% if subjects %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Code</th><th>Subject Name</th><th>Semester</th><th>Max Marks</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+      {% for s in subjects %}
+        <tr>
+          <td>{{ s.code }}</td><td>{{ s.name }}</td><td>{{ s.semester }}</td><td>{{ s.max_marks }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_subject', sub_id=s.id) }}">Edit</a>
+            <form class="d-inline" method="post" action="{{ url_for('delete_subject', sub_id=s.id) }}"
+                  data-confirm="Delete {{ s.name }} and all marks entered for it?">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted mb-0">No subjects yet. Click "Add Subject" to create one.</p>
+  {% endif %}
+</div></div>
+{% endblock %}

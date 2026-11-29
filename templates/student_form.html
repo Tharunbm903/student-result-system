@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Student{% endblock %}
+{% block content %}
+<h3 class="page-title mb-3">{{ mode }} Student</h3>
+<div class="card" style="max-width: 640px;"><div class="card-body">
+  <form method="post" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="mb-3">
+      <label class="form-label" for="name">Full name</label>
+      <input class="form-control" id="name" name="name" maxlength="60" required value="{{ student.get('name', '') }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="usn">USN</label>
+      <input class="form-control text-uppercase" id="usn" name="usn" maxlength="20" required value="{{ student.get('usn', '') }}">
+      <div class="form-text">Must be unique. Letters and digits only.</div>
+    </div>
+    <div class="row">
+      <div class="col-md-8 mb-3">
+        <label class="form-label" for="department">Department</label>
+        <input class="form-control" id="department" name="department" maxlength="60" required value="{{ student.get('department', '') }}">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="semester">Semester</label>
+        <select class="form-select" id="semester" name="semester" required>
+          {% for n in range(1, 9) %}
+            <option value="{{ n }}" {{ 'selected' if student.get('semester')|string == n|string }}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" type="email" id="email" name="email" maxlength="100" required value="{{ student.get('email', '') }}">
+    </div>
+    <button class="btn btn-primary" type="submit">{{ 'Save Changes' if mode == 'Edit' else 'Add Student' }}</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('students') }}">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

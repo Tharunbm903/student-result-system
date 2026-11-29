@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import result_table %}
+{% block title %}Search Result{% endblock %}
+{% block content %}
+<h3 class="page-title mb-3">Search Result</h3>
+<div class="card mb-3"><div class="card-body">
+  <form method="get" class="row g-2">
+    <div class="col-md-9">
+      <input class="form-control" type="search" name="q" maxlength="60" required
+             placeholder="Enter USN or student name" value="{{ q }}" aria-label="Search by USN or name">
+    </div>
+    <div class="col-md-3"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+  </form>
+</div></div>
+
+{% if q and not found %}
+  <div class="alert alert-warning">No student found matching "{{ q }}".</div>
+{% endif %}
+
+{% for s, r in found %}
+<div class="card mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between flex-wrap mb-2">
+    <div>
+      <h5 class="mb-0">{{ s.name }}</h5>
+      <div class="text-muted">USN: {{ s.usn }} &middot; {{ s.department }} &middot; Semester {{ s.semester }} &middot; {{ s.email }}</div>
+    </div>
+    <a class="btn btn-sm btn-outline-primary align-self-start" href="{{ url_for('marksheet', sid=s.id) }}">Printable Marks Card</a>
+  </div>
+  {{ result_table(r) }}
+</div></div>
+{% endfor %}
+{% endblock %}

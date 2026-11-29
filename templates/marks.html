@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Enter Marks{% endblock %}
+{% block content %}
+<h3 class="page-title mb-3">Enter / Update Marks</h3>
+
+<div class="card mb-3"><div class="card-body">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-8">
+      <label class="form-label" for="student_id">Select student</label>
+      <select class="form-select" id="student_id" name="student_id" required>
+        <option value="">-- Choose a student --</option>
+        {% for s in students %}
+          <option value="{{ s.id }}" {{ 'selected' if student and student.id == s.id }}>{{ s.usn }} - {{ s.name }} (Sem {{ s.semester }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Load Subjects</button></div>
+  </form>
+</div></div>
+
+{% if student %}
+<div class="card"><div class="card-body">
+  <h5 class="mb-1">{{ student.name }} <small class="text-muted">({{ student.usn }})</small></h5>
+  <p class="text-muted">{{ student.department }} &middot; Semester {{ student.semester }}</p>
+  {% if rows %}
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="student_id" value="{{ student.id }}">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Code</th><th>Subject</th><th>Max Marks</th><th style="width:200px">Marks Obtained</th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.code }}</td><td>{{ r.name }}</td><td>{{ r.max_marks }}</td>
+            <td>
+              <input class="form-control" type="number" step="0.5" min="0" max="{{ r.max_marks }}"
+                     name="marks_{{ r.id }}"
+                     value="{{ request.form.get('marks_' ~ r.id) if request.method == 'POST' else (fmt(r.marks_obtained) if r.marks_obtained is not none else '') }}">
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-muted small">Leave a box empty if marks are not available yet. Saving again updates existing marks.</p>
+    <button class="btn btn-primary" type="submit">Save Marks</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('marksheet', sid=student.id) }}">View Marks Card</a>
+  </form>
+  {% else %}
+    <p class="mb-0">No subjects are defined for semester {{ student.semester }}.
+      <a href="{{ url_for('add_subject') }}">Add a subject</a> first.</p>
+  {% endif %}
+</div></div>
+{% endif %}
+{% endblock %}

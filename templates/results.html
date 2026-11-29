@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h3 class="page-title mb-3">Results</h3>
+<div class="card"><div class="card-body">
+  <p class="text-muted small">A student passes only if they score at least 35% in every subject.</p>
+  {% if results %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>USN</th><th>Name</th><th>Sem</th><th class="text-end">Total</th><th class="text-end">Percentage</th><th>Status</th><th class="text-end">Marks Card</th></tr></thead>
+      <tbody>
+      {% for s, r in results %}
+        <tr>
+          <td>{{ s.usn }}</td><td>{{ s.name }}</td><td>{{ s.semester }}</td>
+          <td class="text-end">{% if r.subjects %}{{ r.total }} / {{ r.max_total }}{% else %}-{% endif %}</td>
+          <td class="text-end">{% if r.subjects %}{{ r.percentage }}%{% else %}-{% endif %}</td>
+          <td>{{ status_badge(r.status) }}</td>
+          <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('marksheet', sid=s.id) }}">View</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted mb-0">No students found.</p>
+  {% endif %}
+</div></div>
+{% endblock %}

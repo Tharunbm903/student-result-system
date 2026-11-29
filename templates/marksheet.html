@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import result_table %}
+{% block title %}Marks Card - {{ student.usn }}{% endblock %}
+{% block content %}
+<div class="no-print mb-3 d-flex gap-2">
+  <button class="btn btn-primary" type="button" onclick="window.print()">Print Marks Card</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('results') }}">Back to Results</a>
+</div>
+
+<div class="marksheet">
+  <div class="text-center mb-4">
+    <h2 class="mb-0">STUDENT MARKS CARD</h2>
+    <div class="text-muted">Semester {{ student.semester }} Examination</div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-sm-6"><strong>Name:</strong> {{ student.name }}</div>
+    <div class="col-sm-6"><strong>USN:</strong> {{ student.usn }}</div>
+    <div class="col-sm-6"><strong>Department:</strong> {{ student.department }}</div>
+    <div class="col-sm-6"><strong>Semester:</strong> {{ student.semester }}</div>
+    <div class="col-sm-12"><strong>Email:</strong> {{ student.email }}</div>
+  </div>
+
+  {{ result_table(result) }}
+
+  {% if result.subjects %}
+  <div class="d-flex justify-content-between align-items-center mt-4">
+    <div>Total: <strong>{{ result.total }} / {{ result.max_total }}</strong><br>
+         Percentage: <strong>{{ result.percentage }}%</strong></div>
+    <div class="status-box {{ 'text-success' if result.status == 'Pass' else 'text-danger' }}">
+      RESULT: {{ result.status|upper }}
+    </div>
+  </div>
+  <p class="text-muted small mt-3 mb-0">A student passes only by scoring at least 35% in every subject.</p>
+  {% endif %}
+</div>
+{% endblock %}

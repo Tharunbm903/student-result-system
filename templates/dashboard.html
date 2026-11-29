@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3 class="page-title mb-4">Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="card stat-card"><div class="card-body">
+      <div class="label">Total Students</div><div class="value">{{ total_students }}</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card stat-card"><div class="card-body">
+      <div class="label">Total Subjects</div><div class="value">{{ total_subjects }}</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card stat-card"><div class="card-body">
+      <div class="label">Students Passed</div><div class="value text-success">{{ passed }}</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card stat-card"><div class="card-body">
+      <div class="label">Students Failed</div><div class="value text-danger">{{ failed }}</div></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="mb-3">Quick actions</h5>
+    <a class="btn btn-primary me-2 mb-2" href="{{ url_for('add_student') }}">Add Student</a>
+    <a class="btn btn-outline-primary me-2 mb-2" href="{{ url_for('add_subject') }}">Add Subject</a>
+    <a class="btn btn-outline-primary me-2 mb-2" href="{{ url_for('marks') }}">Enter Marks</a>
+    <a class="btn btn-outline-primary mb-2" href="{{ url_for('search') }}">Search Result</a>
+    {% if pending %}
+      <p class="text-muted small mt-3 mb-0">{{ pending }} student(s) have no marks entered yet and are not counted as passed or failed.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

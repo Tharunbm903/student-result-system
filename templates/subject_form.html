@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Subject{% endblock %}
+{% block content %}
+<h3 class="page-title mb-3">{{ mode }} Subject</h3>
+<div class="card" style="max-width: 640px;"><div class="card-body">
+  <form method="post" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="mb-3">
+      <label class="form-label" for="name">Subject name</label>
+      <input class="form-control" id="name" name="name" maxlength="80" required value="{{ subject.get('name', '') }}">
+    </div>
+    <div class="row">
+      <div class="col-md-5 mb-3">
+        <label class="form-label" for="code">Subject code</label>
+        <input class="form-control text-uppercase" id="code" name="code" maxlength="15" required value="{{ subject.get('code', '') }}">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="semester">Semester</label>
+        <select class="form-select" id="semester" name="semester" required>
+          {% for n in range(1, 9) %}
+            <option value="{{ n }}" {{ 'selected' if subject.get('semester')|string == n|string }}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="max_marks">Maximum marks</label>
+        <input class="form-control" type="number" min="1" max="1000" id="max_marks" name="max_marks" required value="{{ subject.get('max_marks', '') }}">
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit">{{ 'Save Changes' if mode == 'Edit' else 'Add Subject' }}</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('subjects') }}">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}
